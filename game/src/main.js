@@ -1,8 +1,9 @@
-// Marmot Turnside — entry point. One room, three locks, twelve tools,
-// twenty-four hotspots, nine chained goals, three modes, four gravities:
-// 3 locks × 4 gravities × 24 hotspots × 12 tools × 3 modes = 10,368 ways to poke this room. Every lock rolls it 90°.
-import { createState, tick } from "./state.js";
-import { drawRoomShell, drawPaintingClue, drawFurniture, drawDoorAndLocks, drawMarmot, drawFocusRing } from "./render-room.js";
+// Marmot Turnside II — entry point. One room, three locks, and you choose
+// which way it falls: 3 locks × 4 gravities × 30 hotspots × 20 tools ×
+// 12 goals × 4 modes, seven landlord's bells, four named moths who land
+// on the next clue. Safe falls ring nothing; greedy falls free more.
+import { createState, tick, goalIndex } from "./state.js";
+import { drawRoomShell, drawPaintingClue, drawFurniture, drawDoorAndLocks, drawLandlordShadow, drawMarmot, drawMoths, drawFocusRing } from "./render-room.js";
 import { drawTopBar, drawBottomBar, drawBanner, drawPanels } from "./render-hud.js";
 import { handleClick, handleKey } from "./input.js";
 import { applyShot } from "./shots.js";
@@ -33,8 +34,10 @@ function frame(now) {
   drawFurniture(ctx, state);
   drawPaintingClue(ctx, state);
   drawDoorAndLocks(ctx, state);
+  drawLandlordShadow(ctx, state, time);
   drawDustFall(ctx, time);
   drawMarmot(ctx, state, time);
+  drawMoths(ctx, state, time, goalIndex(state));
   drawFocusRing(ctx, state);
   drawTopBar(ctx, state);
   drawBottomBar(ctx, state);

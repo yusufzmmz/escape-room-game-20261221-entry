@@ -1,5 +1,6 @@
-// Synthesized sound: clicks with weight, a lock clunk, and the long groan
-// of the room rolling. No audio files, nothing loaded over the network.
+// Synthesized sound: clicks with weight, a lock clunk, the long groan of
+// the room falling, and the landlord's bell — one clear toll you learn to
+// dread. No audio files, nothing loaded over the network.
 let ctx = null;
 function ensure() {
   if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { ctx = null; } }
@@ -22,5 +23,6 @@ export const sfx = {
   buzz: () => tone(160, 0.25, "sawtooth", 0.08),
   clunk: () => tone(90, 0.35, "sine", 0.22, 45),
   roll: () => { tone(70, 1.1, "sawtooth", 0.07, 38); tone(140, 0.9, "triangle", 0.06, 60); },
+  bell: () => { tone(1568, 1.4, "sine", 0.16); tone(2093, 0.9, "sine", 0.07); tone(784, 1.8, "triangle", 0.1); },
   win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.3, "triangle", 0.12), i * 130)),
 };

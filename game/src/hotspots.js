@@ -1,4 +1,4 @@
-// Twenty-four named hotspots in one room, all visible in a single frame.
+// Thirty named hotspots in one room, all visible in a single frame.
 // x/y/w/h are canvas coordinates; every hotspot answers a click in any
 // gravity, but what it gives up depends on which wall is the floor.
 export const HOTSPOTS = [
@@ -50,6 +50,18 @@ export const HOTSPOTS = [
     say: "One floorboard sits proud of the rest. Something wooden is wedged beneath." },
   { id: "toolbox", name: "Toolbox", x: 616, y: 462, w: 96, h: 62,
     say: "A toolbox with a latch that only gravity can argue with." },
+  { id: "bellRope", name: "Landlord's Bell Rope", x: 574, y: 186, w: 40, h: 252,
+    say: "Pull it and the room rolls 90 degrees — and the landlord's bell tolls. Press G, or click the rope." },
+  { id: "gramophone", name: "Gramophone", x: 812, y: 262, w: 128, h: 62,
+    say: "A gramophone with one record: room tone, side B. Something tin glints in the horn." },
+  { id: "wallSafe", name: "Wall Safe", x: 252, y: 384, w: 64, h: 60,
+    say: "A wall safe with a combination nobody wrote down. Its door only swings when gravity pulls right." },
+  { id: "windowSeat", name: "Window Seat", x: 648, y: 284, w: 172, h: 40,
+    say: "A window seat under the round window. The cushion hides hardware." },
+  { id: "counterweight", name: "Counterweight Beam", x: 1052, y: 84, w: 188, h: 56,
+    say: "The counterweight that rolls the room home when the last lock opens. A pin rides the beam." },
+  { id: "skirtingDrawer", name: "Skirting Drawer", x: 330, y: 516, w: 130, h: 30,
+    say: "A drawer in the skirting board, landlord-sized. It only slides when gravity points left." },
 ];
 export function hotspotById(id) { return HOTSPOTS.find((h) => h.id === id); }
 export function hotspotAt(x, y) {

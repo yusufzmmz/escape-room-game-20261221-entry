@@ -1,8 +1,11 @@
 // Drawing the one room. Furniture is bolted; everything loose — books, the
-// plant, crates, the marmot — piles against whichever wall gravity chose,
-// so a screenshot alone shows which way is down and what the last lock did.
-import { ROOM, GRAVITIES, PALETTE as P } from "./config.js";
+// plant, crates, the marmot — piles against whichever wall YOU dropped it
+// on, broken things stay broken, and the four named moths land on the next
+// clue, so a screenshot alone shows which way is down and what your last
+// fall cost. Labels are kept few and large: what matters catches the eye.
+import { ROOM, GRAVITIES, PALETTE as P, MOTHS } from "./config.js";
 import { HOTSPOTS } from "./hotspots.js";
+import { mothTarget } from "./fall.js";
 
 function box(c, x, y, w, h, fill, stroke) {
   c.fillStyle = fill; c.fillRect(x, y, w, h);
@@ -31,6 +34,21 @@ export function drawRoomShell(c, state) {
     c.beginPath(); c.moveTo(x, ROOM.y + ROOM.h - 46); c.lineTo(x - 18, ROOM.y + ROOM.h); c.stroke();
   }
   box(c, ROOM.x, ROOM.y + ROOM.h - 48, ROOM.w, 48, "rgba(74,47,34,0.55)");
+  // Unease at the edges: a soft vignette the lamp cannot reach.
+  const vg = c.createRadialGradient(640, 340, 420, 640, 340, 880);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(5,3,14,0.5)");
+  c.fillStyle = vg; c.fillRect(ROOM.x, ROOM.y, ROOM.w, ROOM.h);
+}
+export function drawLandlordShadow(c, state, time) {
+  // From five bells, someone is awake upstairs: his shadow crosses the
+  // door glass and his boots stop outside. Pressure you can see.
+  if (state.bells < 5 || state.escaped) return;
+  const sway = Math.sin(time * 0.9) * 8;
+  c.fillStyle = "rgba(10,6,20,0.92)"; c.strokeStyle = "rgba(228,87,46,0.8)"; c.lineWidth = 2;
+  c.beginPath(); c.ellipse(1000 + sway, 330, 36, 88, 0, 0, 7); c.fill(); c.stroke();
+  c.beginPath(); c.arc(1000 + sway, 232, 26, 0, 7); c.fill();
+  c.fillRect(966 + sway, 206, 68, 11); // hat brim
+  label(c, "👣 landlord awake", 1000, 440, 13, P.red);
 }
 export function drawPaintingClue(c, state) {
   const s = HOTSPOTS[0];
@@ -72,18 +90,16 @@ export function drawFurniture(c, state) {
         14, 56 - Math.abs(lean) / 2, bookColors[(i + shelf * 3) % 6]);
     }
   }
-  label(c, "BOOKSHELF", 148, 492, 14, P.amber);
   if (g !== 0) drawFallenPile(c, state, "books");
   // desk + drawer
   box(c, 330, 438, 270, 22, "#7a4a21", "#4c2c10");
   box(c, 344, 460, 26, 96, "#5c3a17"); box(c, 560, 460, 26, 96, "#5c3a17");
   box(c, 470, 462, 110, 44, g === 0 ? "#8a5a2b" : "#6e4520", "#3c2510");
   label(c, "DESK DRAWER", 525, 484, 13, P.cream);
-  label(c, "✎ chalk", 402, 424, 15, P.teal);
   // rug with fringe order
   box(c, 360, 548, 340, 40, "#6e2f4f", "#451c31");
   c.fillStyle = P.amber; c.font = "bold 15px Georgia"; c.textAlign = "center";
-  c.fillText("☾ MOON – 🦋 MOTH – ★ STAR  (fringe, read sideways)", 530, 569);
+  c.fillText("☾ MOON – 🦋 MOTH – ★ STAR", 512, 569);
   // window with the one moon
   c.fillStyle = "#16224a"; c.beginPath(); c.arc(734, 194, 84, 0, 7); c.fill();
   c.strokeStyle = "#8a5a2b"; c.lineWidth = 10; c.stroke();
@@ -96,7 +112,7 @@ export function drawFurniture(c, state) {
   const gv = GRAVITIES[g];
   c.strokeStyle = P.red; c.lineWidth = 6; c.beginPath();
   c.moveTo(902, 160); c.lineTo(902 + gv.dx * 34, 160 + gv.dy * 34); c.stroke();
-  label(c, "floor o'clock", 902, 224, 14, P.amber);
+  label(c, "floor o'clock", 902, 226, 13, P.amber);
   // lamp swings toward gravity
   const lx = 645 + gv.dx * 46, ly = 150 + Math.max(0, gv.dy) * 26 - (g === 2 ? 30 : 0);
   c.strokeStyle = "#0d0a18"; c.lineWidth = 4;
@@ -111,26 +127,76 @@ export function drawFurniture(c, state) {
     c.beginPath(); c.moveTo(932, py + 4);
     c.quadraticCurveTo(932 + i * 22, py - 44, 932 + i * 34, py - 66 + Math.abs(i) * 12); c.stroke();
   }
-  label(c, "PLANT POT", 932, py + 76, 14, P.amber);
-  if (g === 2 && !state.inventory.includes("ironkey"))
-    label(c, "🗝 something fell!", 932, py + 102, 17, P.teal);
+  if ((g === 2 || state.broken.has("plantPot")) && !state.inventory.includes("ironkey"))
+    label(c, "🗝 iron key!", 932, py + 84, 17, P.teal);
+  if (state.broken.has("plantPot")) drawCracks(c, 932, py + 28);
   // crates, stove, vent, hooks, umbrella, teapot table, ladder, mirror, grate, board, toolbox
   box(c, 190, 470, 120, 112, "#7a5a33", "#4c3517");
-  label(c, "THIS SIDE", 250, 512, 15); label(c, "DOWN ↓↑←→", 250, 536, 15, P.amber);
-  box(c, 56, 486, 120, 96, "#333", "#111"); label(c, "IRON STOVE", 116, 534, 14);
+  label(c, "THIS SIDE", 221, 520, 13); label(c, "DOWN ↓↑←→", 221, 544, 13, P.amber);
+  box(c, 56, 486, 120, 96, "#333", "#111"); label(c, "STOVE", 116, 534, 14);
   box(c, 252, 118, 64, 64, "#4a4266", "#241d3d"); label(c, "VENT", 284, 150, 14);
-  box(c, 252, 250, 64, 120, "#4a3520", "#2c1e10"); label(c, "HOOKS", 284, 316, 14);
+  box(c, 252, 250, 64, 120, "#4a3520", "#2c1e10"); label(c, "🧲 HOOKS", 284, 316, 13);
   box(c, 252, 452, 64, 108, "#3d5a66", "#22363d"); label(c, "☂ STAND", 284, 510, 14);
   box(c, 820, 330, 120, 16, "#7a4a21"); box(c, 872, 346, 14, 88, "#5c3a17");
-  label(c, "🫖 TEA TABLE", 880, 318, 15, P.amber);
+  label(c, "🫖 TEA", 880, 352, 14, P.amber);
   c.strokeStyle = "#8a5a2b"; c.lineWidth = 8;
   c.beginPath(); c.moveTo(978, 200); c.lineTo(978, 530); c.moveTo(1022, 200); c.lineTo(1022, 530); c.stroke();
   c.lineWidth = 5;
   for (let y = 240; y < 530; y += 48) { c.beginPath(); c.moveTo(978, y); c.lineTo(1022, y); c.stroke(); }
-  box(c, 964, 96, 72, 96, "#9fc6d8", "#5c3a17"); label(c, "MIRROR", 1000, 144, 13, "#17303d");
-  box(c, 726, 552, 104, 36, "#2c2c34", "#111"); label(c, "GRATE ✦", 778, 570, 14, P.teal);
-  box(c, 620, 556, 92, 32, "#8a5a2b", "#4c2c10"); label(c, "LOOSE BOARD", 666, 572, 12);
+  box(c, 964, 96, 72, 96, state.broken.has("mirror") ? "#7d97a5" : "#9fc6d8", "#5c3a17");
+  label(c, state.broken.has("mirror") ? "CRACKED" : "MIRROR", 1000, 180, 12, "#17303d");
+  if (state.broken.has("mirror")) drawCracks(c, 1000, 138);
+  box(c, 726, 552, 104, 36, "#2c2c34", "#111"); label(c, "GRATE ✦", 778, 570, 13, P.teal);
+  box(c, 620, 556, 92, 32, "#8a5a2b", "#4c2c10"); label(c, "BOARD", 666, 572, 12);
   box(c, 616, 462, 96, 62, "#94402c", "#5c2417"); label(c, "TOOLBOX", 664, 493, 14);
+  drawNewFurniture(c, state);
+}
+function drawCracks(c, x, y) {
+  c.strokeStyle = "rgba(20,16,31,0.85)"; c.lineWidth = 2;
+  [[-26,-18],[24,-22],[30,16],[-20,24],[0,-30]].forEach(([dx,dy]) => {
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + dx, y + dy); c.stroke();
+  });
+}
+function drawNewFurniture(c, state) {
+  // Bell rope: pull it (click / G) to roll the room yourself, +1 bell.
+  c.strokeStyle = "#d9b380"; c.lineWidth = 5; c.setLineDash([7, 5]);
+  c.beginPath(); c.moveTo(594, 120); c.lineTo(594, 420); c.stroke(); c.setLineDash([]);
+  c.fillStyle = P.red; c.beginPath(); c.arc(594, 432, 13, 0, 7); c.fill();
+  label(c, "🔔 ROPE (G)", 594, 462, 13, P.amber);
+  if (!state.inventory.includes("glove")) label(c, "🧤 glove", 594, 204, 13, P.teal);
+  // Gramophone horn above the tea table.
+  box(c, 832, 296, 88, 26, "#5c3a17", "#3c2510");
+  c.fillStyle = "#c98a2d"; c.beginPath();
+  c.moveTo(876, 296); c.lineTo(812, 258); c.lineTo(940, 258); c.closePath(); c.fill();
+  label(c, "🎵", 876, 278, 17);
+  // Wall safe, window seat, counterweight beam, skirting drawer.
+  box(c, 252, 384, 64, 60, "#37424a", "#141a1e");
+  c.strokeStyle = P.amber; c.lineWidth = 3; c.beginPath(); c.arc(284, 414, 15, 0, 7); c.stroke();
+  label(c, "SAFE", 284, 414, 11, P.cream);
+  box(c, 648, 284, 172, 40, "#6e2f4f", "#451c31");
+  label(c, "window seat", 734, 304, 13, P.cream);
+  box(c, 1052, 84, 188, 56, "#3c2510", "#241203");
+  c.fillStyle = "#8a8f98"; c.fillRect(1076, 94, 52, 36);
+  label(c, "⚖ WEIGHT", 1172, 112, 13, P.amber);
+  box(c, 330, 516, 130, 30, "#7a5a33", "#4c3517");
+  label(c, "skirting drawer", 395, 531, 12, P.cream);
+}
+export function drawMoths(c, state, time, nextGoal) {
+  // Pip, Vesper, Lumen and Sable: out of the painting, around the lamp,
+  // then landed in a ring on the next clue with a dotted trail to it.
+  const target = mothTarget(state, nextGoal);
+  if (!target) return;
+  const s = target.spot;
+  const cx = Math.min(1080, Math.max(200, s.x + s.w / 2)), cy = Math.max(150, s.y - 16);
+  c.strokeStyle = "rgba(255,217,138,0.55)"; c.lineWidth = 2; c.setLineDash([3, 7]);
+  c.beginPath(); c.moveTo(645, 164);
+  c.quadraticCurveTo((645 + cx) / 2, Math.min(164, cy) - 46, cx, cy); c.stroke();
+  c.setLineDash([]);
+  MOTHS.forEach((name, i) => {
+    const a = time * 1.7 + i * (Math.PI / 2);
+    drawMoth(c, cx + Math.cos(a) * 44, cy + Math.sin(a) * 20);
+  });
+  label(c, `🦋 MOTHS → ${s.name.toUpperCase()}`, cx, Math.max(100, cy - 42), 15, "#ffd98a");
 }
 function drawFallenPile(c, state, kind) {
   // Loose things crash onto the gravity wall: the roll, made visible.
@@ -144,7 +210,8 @@ function drawFallenPile(c, state, kind) {
     else { x = 1180 - lift; y = 150 + spread; }
     box(c, x, y, 30, 18, colors[i % 5], "rgba(0,0,0,.4)");
   }
-  label(c, g === 1 ? "← everything fell this way" : "everything fell UP ↑", g === 1 ? 170 : 470, g === 2 ? 300 : 120, 16, P.amber);
+  label(c, g === 1 ? "← it all fell LEFT" : g === 3 ? "it all fell RIGHT →" : "it all fell UP ↑",
+    g === 1 ? 180 : g === 3 ? 1090 : 470, g === 2 ? 306 : 118, 16, P.amber);
 }
 export function drawDoorAndLocks(c, state) {
   const open = state.escaped;
