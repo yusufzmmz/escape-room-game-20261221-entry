@@ -44,10 +44,10 @@ export function applyShot(state, shot) {
     state.bannerT = 99; state.seconds = 178; state.focus = "rug";
     state.message = "You chose the SAFE fall: no bell. RIGHT would have cracked the mirror (+1 bell) for richer tools. Books crashed left, the crank dropped, and the moths landed on the rug fringe: MOON – MOTH – STAR.";
   } else if (shot === "2") {
-    setDial(state); // dial panel open, wheels set, TURN lit
-    state.banner = "DIAL SET ☾–🦋–★ — TURN IT, THEN CHOOSE THE FALL!";
+    setDialAndOpenLock2(state); // Lock 2 open: the room hangs, priced bars up
+    state.banner = "LOCK 2 OPEN — WHICH WAY DOES THE ROOM FALL?";
     state.bannerT = 99; state.seconds = 264; state.focus = "dial";
-    state.message = "Crank fitted, wheels set from the rug fringe. A wrong turn tolls a bell; opening Lock 2 hangs the room again — UP safe, or DOWN greedy through the plant pot.";
+    state.message = "Dial turned MOON–MOTH–STAR and the room leans, waiting. Both falls are priced before you commit: UP safe drops the iron key free; DOWN greedy smashes the plant pot (+1 bell). Press 1 or 2.";
   } else if (shot === "3") {
     setDialAndOpenLock2(state);
     chooseFall(state, 2); // SAFE: fall UP, ceiling is the floor

@@ -44,11 +44,12 @@ export function drawLandlordShadow(c, state, time) {
   // door glass and his boots stop outside. Pressure you can see.
   if (state.bells < 5 || state.escaped) return;
   const sway = Math.sin(time * 0.9) * 8;
-  c.fillStyle = "rgba(10,6,20,0.92)"; c.strokeStyle = "rgba(228,87,46,0.8)"; c.lineWidth = 2;
-  c.beginPath(); c.ellipse(1000 + sway, 330, 36, 88, 0, 0, 7); c.fill(); c.stroke();
-  c.beginPath(); c.arc(1000 + sway, 232, 26, 0, 7); c.fill();
-  c.fillRect(966 + sway, 206, 68, 11); // hat brim
-  label(c, "👣 landlord awake", 1000, 440, 13, P.red);
+  c.fillStyle = "rgba(10,6,20,0.94)"; c.strokeStyle = "rgba(228,87,46,0.95)"; c.lineWidth = 3;
+  c.beginPath(); c.ellipse(1000 + sway, 322, 38, 86, 0, 0, 7); c.fill(); c.stroke();
+  c.beginPath(); c.arc(1000 + sway, 228, 29, 0, 7); c.fill(); c.stroke();
+  c.fillRect(960 + sway, 200, 80, 12); // hat brim
+  box(c, 906, 470, 188, 28, "rgba(13,10,24,0.92)", P.red);
+  label(c, "👣 LANDLORD AWAKE", 1000, 485, 15, P.red);
 }
 export function drawPaintingClue(c, state) {
   const s = HOTSPOTS[0];
