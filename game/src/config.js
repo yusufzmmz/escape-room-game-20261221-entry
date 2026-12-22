@@ -27,6 +27,6 @@ export const PALETTE = {
   amber: "#ffb84d", cream: "#f5e6c8", teal: "#2ec4b6", plum: "#7b4b94",
   red: "#e4572e", green: "#7bc950", paper: "#efe3c2",
 };
-export const TITLE = "MARMOT TURNSIDE III";
+export const TITLE = "MARMOT TURNSIDE IV";
 export const TAGLINE = "every lock drops the room · YOU choose the fall";
 export const SCALE_LINE = "3 locks × 4 gravities × 30 hotspots × 20 tools × 12 goals × 4 modes";

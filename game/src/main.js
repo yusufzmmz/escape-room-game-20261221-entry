@@ -1,4 +1,4 @@
-// Marmot Turnside III — entry point. One room, three locks, and you choose
+// Marmot Turnside IV — entry point. One room, three locks, and you choose
 // which way it falls: 3 locks × 4 gravities × 30 hotspots × 20 tools ×
 // 12 goals × 4 modes, seven landlord's bells, four named moths who land
 // on the next clue. Safe falls ring nothing; greedy falls free more.

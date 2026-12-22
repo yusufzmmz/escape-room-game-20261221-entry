@@ -63,11 +63,20 @@ export function drawPaintingClue(c, state) {
   c.fillStyle = "#fff3c4"; c.font = "20px Georgia"; c.textAlign = "center";
   [[36, 34], [78, 22], [118, 40], [52, 66], [140, 70], [96, 84], [205, 92]]
     .forEach(([x, y]) => c.fillText("★", s.x + x, s.y + y));
-  // FOUR moths, wings up, watching
-  [[52, 118], [112, 132], [168, 116], [205, 140]].forEach(([x, y]) => drawMoth(c, s.x + x, s.y + y));
-  label(c, "count what watches you", s.x + s.w / 2, s.y + s.h - 14, 18, P.amber);
-  if (state.goalsDone.has("painting"))
-    
+  // FOUR moths, wings up, watching — until you count them. Then they
+  // leave the frame for real: four pale hooks where they hung, the count
+  // chalked under the painting, and the moths themselves out in the room
+  // landing on the next clue (drawMoths). The clue empties as it is used.
+  if (state.goalsDone.has("painting")) {
+    c.strokeStyle = "rgba(245,230,200,0.75)"; c.lineWidth = 3;
+    [[52, 118], [112, 132], [168, 116], [205, 140]].forEach(([x, y]) => {
+      c.beginPath(); c.arc(s.x + x, s.y + y, 9, Math.PI * 0.15, Math.PI * 1.35); c.stroke();
+    });
+    label(c, "4 · 1 · 7 ✓ moths out", s.x + s.w / 2, s.y + s.h - 14, 17, P.teal);
+  } else {
+    [[52, 118], [112, 132], [168, 116], [205, 140]].forEach(([x, y]) => drawMoth(c, s.x + x, s.y + y));
+    label(c, "count what watches you", s.x + s.w / 2, s.y + s.h - 14, 18, P.amber);
+  }
 }
 function drawMoth(c, x, y) {
   c.fillStyle = "#e8dcc0";
@@ -132,11 +141,21 @@ export function drawFurniture(c, state) {
   if (state.broken.has("plantPot")) drawCracks(c, 932, py + 28);
   // crates, stove, vent, hooks, umbrella, teapot table, ladder, mirror, grate, board, toolbox
   box(c, 190, 470, 120, 112, "#7a5a33", "#4c3517");
-  
+  c.strokeStyle = "rgba(0,0,0,.4)"; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(190, 526); c.lineTo(310, 526); c.moveTo(250, 470); c.lineTo(250, 582); c.stroke();
+  label(c, "CRATES", 221, 498, 14); label(c, "THIS ↓", 221, 554, 12, P.amber);
+
   box(c, 56, 486, 120, 96, "#333", "#111"); label(c, "STOVE", 116, 534, 14);
   box(c, 252, 118, 64, 64, "#4a4266", "#241d3d"); label(c, "VENT", 284, 150, 15);
-  box(c, 252, 250, 64, 120, "#4a3520", "#2c1e10"); 
-  box(c, 252, 452, 64, 108, "#3d5a66", "#22363d"); 
+  box(c, 252, 250, 64, 120, "#4a3520", "#2c1e10");
+  c.strokeStyle = P.amber; c.lineWidth = 4;
+  [268, 284, 300].forEach((hx) => { c.beginPath(); c.arc(hx, 286, 8, Math.PI, Math.PI * 2); c.stroke(); });
+  label(c, "COAT", 284, 322, 14); label(c, "HOOKS", 284, 342, 14);
+  if (!state.inventory.includes("magnet")) label(c, "🧲", 284, 268, 16);
+  box(c, 252, 452, 64, 108, "#3d5a66", "#22363d");
+  c.strokeStyle = "#9fc6d8"; c.lineWidth = 5;
+  c.beginPath(); c.moveTo(272, 540); c.lineTo(264, 470); c.moveTo(296, 540); c.lineTo(304, 476); c.stroke();
+  label(c, "UMBRELLAS", 284, 552, 11);
   box(c, 820, 330, 120, 16, "#7a4a21"); box(c, 872, 346, 14, 88, "#5c3a17");
   
   c.strokeStyle = "#8a5a2b"; c.lineWidth = 8;
@@ -174,12 +193,15 @@ function drawNewFurniture(c, state) {
   c.strokeStyle = P.amber; c.lineWidth = 3; c.beginPath(); c.arc(284, 414, 15, 0, 7); c.stroke();
   
   box(c, 648, 284, 172, 40, "#6e2f4f", "#451c31");
-  
+  label(c, "WINDOW SEAT", 734, 304, 14, P.cream);
+
   box(c, 1052, 84, 188, 56, "#3c2510", "#241203");
   c.fillStyle = "#8a8f98"; c.fillRect(1076, 94, 52, 36);
-  
+  label(c, "COUNTERWEIGHT", 1178, 112, 11.5, P.amber);
+
   box(c, 330, 516, 130, 30, "#7a5a33", "#4c3517");
-  
+  label(c, "SKIRTING DRAWER", 395, 531, 12);
+
 }
 export function drawMoths(c, state, time, nextGoal) {
   // Pip, Vesper, Lumen and Sable: out of the painting, around the lamp,
