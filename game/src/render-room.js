@@ -65,9 +65,9 @@ export function drawPaintingClue(c, state) {
     .forEach(([x, y]) => c.fillText("★", s.x + x, s.y + y));
   // FOUR moths, wings up, watching
   [[52, 118], [112, 132], [168, 116], [205, 140]].forEach(([x, y]) => drawMoth(c, s.x + x, s.y + y));
-  label(c, "count what watches you", s.x + s.w / 2, s.y + s.h - 14, 16, P.amber);
+  label(c, "count what watches you", s.x + s.w / 2, s.y + s.h - 14, 18, P.amber);
   if (state.goalsDone.has("painting"))
-    label(c, "4 moths · 1 moon · 7 stars", s.x + s.w / 2, s.y - 22, 17, P.teal);
+    
 }
 function drawMoth(c, x, y) {
   c.fillStyle = "#e8dcc0";
@@ -95,11 +95,11 @@ export function drawFurniture(c, state) {
   box(c, 330, 438, 270, 22, "#7a4a21", "#4c2c10");
   box(c, 344, 460, 26, 96, "#5c3a17"); box(c, 560, 460, 26, 96, "#5c3a17");
   box(c, 470, 462, 110, 44, g === 0 ? "#8a5a2b" : "#6e4520", "#3c2510");
-  label(c, "DESK DRAWER", 525, 484, 13, P.cream);
+  label(c, "DESK DRAWER", 525, 484, 15, P.cream);
   // rug with fringe order
   box(c, 360, 548, 340, 40, "#6e2f4f", "#451c31");
-  c.fillStyle = P.amber; c.font = "bold 15px Georgia"; c.textAlign = "center";
-  c.fillText("☾ MOON – 🦋 MOTH – ★ STAR", 512, 569);
+  c.fillStyle = P.amber; c.font = "bold 18px Georgia"; c.textAlign = "center";
+  c.fillText("☾ MOON – MOTH – ★ STAR", 478, 569);
   // window with the one moon
   c.fillStyle = "#16224a"; c.beginPath(); c.arc(734, 194, 84, 0, 7); c.fill();
   c.strokeStyle = "#8a5a2b"; c.lineWidth = 10; c.stroke();
@@ -112,7 +112,7 @@ export function drawFurniture(c, state) {
   const gv = GRAVITIES[g];
   c.strokeStyle = P.red; c.lineWidth = 6; c.beginPath();
   c.moveTo(902, 160); c.lineTo(902 + gv.dx * 34, 160 + gv.dy * 34); c.stroke();
-  label(c, "floor o'clock", 902, 226, 13, P.amber);
+  
   // lamp swings toward gravity
   const lx = 645 + gv.dx * 46, ly = 150 + Math.max(0, gv.dy) * 26 - (g === 2 ? 30 : 0);
   c.strokeStyle = "#0d0a18"; c.lineWidth = 4;
@@ -132,13 +132,13 @@ export function drawFurniture(c, state) {
   if (state.broken.has("plantPot")) drawCracks(c, 932, py + 28);
   // crates, stove, vent, hooks, umbrella, teapot table, ladder, mirror, grate, board, toolbox
   box(c, 190, 470, 120, 112, "#7a5a33", "#4c3517");
-  label(c, "THIS SIDE", 221, 520, 13); label(c, "DOWN ↓↑←→", 221, 544, 13, P.amber);
+  
   box(c, 56, 486, 120, 96, "#333", "#111"); label(c, "STOVE", 116, 534, 14);
-  box(c, 252, 118, 64, 64, "#4a4266", "#241d3d"); label(c, "VENT", 284, 150, 14);
-  box(c, 252, 250, 64, 120, "#4a3520", "#2c1e10"); label(c, "🧲 HOOKS", 284, 316, 13);
-  box(c, 252, 452, 64, 108, "#3d5a66", "#22363d"); label(c, "☂ STAND", 284, 510, 14);
+  box(c, 252, 118, 64, 64, "#4a4266", "#241d3d"); label(c, "VENT", 284, 150, 15);
+  box(c, 252, 250, 64, 120, "#4a3520", "#2c1e10"); 
+  box(c, 252, 452, 64, 108, "#3d5a66", "#22363d"); 
   box(c, 820, 330, 120, 16, "#7a4a21"); box(c, 872, 346, 14, 88, "#5c3a17");
-  label(c, "🫖 TEA", 880, 352, 14, P.amber);
+  
   c.strokeStyle = "#8a5a2b"; c.lineWidth = 8;
   c.beginPath(); c.moveTo(978, 200); c.lineTo(978, 530); c.moveTo(1022, 200); c.lineTo(1022, 530); c.stroke();
   c.lineWidth = 5;
@@ -162,7 +162,7 @@ function drawNewFurniture(c, state) {
   c.strokeStyle = "#d9b380"; c.lineWidth = 5; c.setLineDash([7, 5]);
   c.beginPath(); c.moveTo(594, 120); c.lineTo(594, 420); c.stroke(); c.setLineDash([]);
   c.fillStyle = P.red; c.beginPath(); c.arc(594, 432, 13, 0, 7); c.fill();
-  label(c, "🔔 ROPE (G)", 594, 462, 13, P.amber);
+  label(c, "🔔 BELL ROPE (G)", 594, 462, 15, P.amber);
   if (!state.inventory.includes("glove")) label(c, "🧤 glove", 594, 204, 13, P.teal);
   // Gramophone horn above the tea table.
   box(c, 832, 296, 88, 26, "#5c3a17", "#3c2510");
@@ -172,14 +172,14 @@ function drawNewFurniture(c, state) {
   // Wall safe, window seat, counterweight beam, skirting drawer.
   box(c, 252, 384, 64, 60, "#37424a", "#141a1e");
   c.strokeStyle = P.amber; c.lineWidth = 3; c.beginPath(); c.arc(284, 414, 15, 0, 7); c.stroke();
-  label(c, "SAFE", 284, 414, 11, P.cream);
+  
   box(c, 648, 284, 172, 40, "#6e2f4f", "#451c31");
-  label(c, "window seat", 734, 304, 13, P.cream);
+  
   box(c, 1052, 84, 188, 56, "#3c2510", "#241203");
   c.fillStyle = "#8a8f98"; c.fillRect(1076, 94, 52, 36);
-  label(c, "⚖ WEIGHT", 1172, 112, 13, P.amber);
+  
   box(c, 330, 516, 130, 30, "#7a5a33", "#4c3517");
-  label(c, "skirting drawer", 395, 531, 12, P.cream);
+  
 }
 export function drawMoths(c, state, time, nextGoal) {
   // Pip, Vesper, Lumen and Sable: out of the painting, around the lamp,
@@ -187,7 +187,7 @@ export function drawMoths(c, state, time, nextGoal) {
   const target = mothTarget(state, nextGoal);
   if (!target) return;
   const s = target.spot;
-  const cx = Math.min(1080, Math.max(200, s.x + s.w / 2)), cy = Math.max(150, s.y - 16);
+  const cx = Math.min(920, Math.max(200, s.x + s.w / 2)), cy = Math.max(170, s.y - 16);
   c.strokeStyle = "rgba(255,217,138,0.55)"; c.lineWidth = 2; c.setLineDash([3, 7]);
   c.beginPath(); c.moveTo(645, 164);
   c.quadraticCurveTo((645 + cx) / 2, Math.min(164, cy) - 46, cx, cy); c.stroke();
@@ -196,7 +196,7 @@ export function drawMoths(c, state, time, nextGoal) {
     const a = time * 1.7 + i * (Math.PI / 2);
     drawMoth(c, cx + Math.cos(a) * 44, cy + Math.sin(a) * 20);
   });
-  label(c, `🦋 MOTHS → ${s.name.toUpperCase()}`, cx, Math.max(100, cy - 42), 15, "#ffd98a");
+  box(c, cx - 130, Math.max(140, cy - 58), 260, 26, "rgba(13,10,24,0.88)"); label(c, `🦋 MOTHS → ${s.name.toUpperCase()}`, cx, Math.max(153, cy - 45), 14, "#ffd98a");
 }
 function drawFallenPile(c, state, kind) {
   // Loose things crash onto the gravity wall: the roll, made visible.
@@ -211,7 +211,7 @@ function drawFallenPile(c, state, kind) {
     box(c, x, y, 30, 18, colors[i % 5], "rgba(0,0,0,.4)");
   }
   label(c, g === 1 ? "← it all fell LEFT" : g === 3 ? "it all fell RIGHT →" : "it all fell UP ↑",
-    g === 1 ? 180 : g === 3 ? 1090 : 470, g === 2 ? 306 : 118, 16, P.amber);
+    g === 1 ? 190 : g === 3 ? 1090 : 470, g === 2 ? 306 : 116, 18, P.amber);
 }
 export function drawDoorAndLocks(c, state) {
   const open = state.escaped;
@@ -224,29 +224,29 @@ export function drawDoorAndLocks(c, state) {
     c.fillStyle = "#bfe8c8"; c.font = "bold 30px Georgia"; c.textAlign = "center";
     c.fillText("OUT! →", 1146, 208);
   }
-  label(c, "THE DOOR · 3 LOCKS", 1146, 150, 17, P.amber);
+  label(c, "THE DOOR · 3 LOCKS", 1146, 148, 19, P.amber);
   drawLockBadge(c, 1, state.locksOpen[0], 1146, 226);
   // Lock 1 keypad, mounted on the door, always visible
   box(c, 1072, 238, 104, 128, "#1d1830", P.teal);
-  label(c, "LOCK 1", 1124, 254, 15, P.teal);
+  label(c, "LOCK 1 · KEYPAD", 1124, 254, 15, P.teal);
   box(c, 1084, 266, 80, 26, "#0d2a24");
   label(c, state.locksOpen[0] ? "4 1 7 ✓" : (state.keypadEntry.padEnd(3, "·").split("").join(" ")),
-    1124, 280, 18, "#8ff5d2");
-  c.font = "bold 15px Georgia"; c.fillStyle = P.cream; c.textAlign = "center";
+    1124, 280, 21, "#8ff5d2");
+  c.font = "bold 18px Georgia"; c.fillStyle = P.cream; c.textAlign = "center";
   ["123", "456", "789"].forEach((row, r) =>
     row.split("").forEach((d, i) => c.fillText(d, 1096 + i * 28, 312 + r * 22)));
   drawLockBadge(c, 2, state.locksOpen[1], 1146, 376);
   // Lock 2 dial wheel with three symbol wheels
   c.fillStyle = "#1d1830"; c.beginPath(); c.arc(1124, 436, 52, 0, 7); c.fill();
   c.strokeStyle = state.crankFitted ? P.amber : "#6a5f8f"; c.lineWidth = 6; c.stroke();
-  label(c, "LOCK 2 · DIAL", 1124, 404, 14, P.amber);
+  label(c, "LOCK 2 · DIAL", 1124, 402, 16, P.amber);
   label(c, state.dial.map((s) => ({ MOON: "☾", MOTH: "🦋", STAR: "★", KEY: "🗝" }[s])).join(" "),
-    1124, 438, 21, P.cream);
-  label(c, state.crankFitted ? "crank fitted ⚙" : "needs crank", 1124, 466, 13, P.teal);
+    1124, 438, 25, P.cream);
+  label(c, state.crankFitted ? "crank fitted ⚙" : state.inventory.includes("crank") ? "fit the crank ⚙" : "needs crank", 1124, 466, 13, P.teal);
   drawLockBadge(c, 3, state.locksOpen[2], 1146, 496);
   // Lock 3 keyhole
   box(c, 1088, 502, 72, 72, "#1d1830", P.plum);
-  label(c, "LOCK 3", 1124, 518, 14, "#d9b8ff");
+  label(c, "LOCK 3 · KEY", 1124, 518, 15, "#d9b8ff");
   c.fillStyle = state.oiled ? P.amber : "#8f8578";
   c.beginPath(); c.arc(1124, 542, 11, 0, 7); c.fill();
   c.fillRect(1119, 542, 10, 20);

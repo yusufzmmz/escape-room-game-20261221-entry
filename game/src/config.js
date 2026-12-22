@@ -23,10 +23,10 @@ export const DIAL_SYMBOLS = ["MOON", "MOTH", "STAR", "KEY"];
 export const BELL_LIMIT = 7; // the landlord wakes on the seventh toll
 export const MOTHS = ["Pip", "Vesper", "Lumen", "Sable"];
 export const PALETTE = {
-  ink: "#14101f", wall: "#2e2450", wallDark: "#211838", floor: "#4a2f22",
+  ink: "#14101f", wall: "#3b2e66", wallDark: "#211838", floor: "#4a2f22",
   amber: "#ffb84d", cream: "#f5e6c8", teal: "#2ec4b6", plum: "#7b4b94",
   red: "#e4572e", green: "#7bc950", paper: "#efe3c2",
 };
-export const TITLE = "MARMOT TURNSIDE II";
-export const TAGLINE = "you choose which way the room falls · 30 hotspots × 20 tools";
+export const TITLE = "MARMOT TURNSIDE III";
+export const TAGLINE = "every lock drops the room · YOU choose the fall";
 export const SCALE_LINE = "3 locks × 4 gravities × 30 hotspots × 20 tools × 12 goals × 4 modes";
